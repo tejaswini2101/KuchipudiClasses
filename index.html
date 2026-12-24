@@ -213,6 +213,8 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
     transition: var(--transition);
+    position: relative;
+    overflow: hidden;
   }
   .btn-maroon {
     background: linear-gradient(135deg, var(--maroon), var(--maroon-deep));
@@ -251,6 +253,146 @@
   }
   .btn-outline-sage:hover { background: var(--sage-deep); color: #fff; }
   .btn-sm { padding: 9px 18px; font-size: 0.76rem; }
+
+  /* Tactile Press & Micro-Haptics */
+  .tactile {
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  }
+  .tactile:active {
+    transform: scale(0.962);
+  }
+  .ripple-wave {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0);
+    background: radial-gradient(circle, rgba(197,155,59,0.42) 0%, rgba(197,155,59,0.12) 55%, transparent 72%);
+    animation: rippleExpand 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    z-index: 5;
+  }
+  .ripple-wave.sage {
+    background: radial-gradient(circle, rgba(94,115,96,0.42) 0%, rgba(94,115,96,0.12) 55%, transparent 72%);
+  }
+  @keyframes rippleExpand {
+    to { transform: translate(-50%, -50%) scale(4.2); opacity: 0; }
+  }
+
+  .haptic-pulse-flash {
+    animation: hapticThump 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes hapticThump {
+    0% { transform: scale(1); }
+    35% { transform: scale(0.965); }
+    70% { transform: scale(1.018); }
+    100% { transform: scale(1); }
+  }
+
+  .haptic-badge {
+    position: fixed;
+    left: 22px;
+    bottom: 22px;
+    z-index: 960;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(61, 14, 22, 0.92);
+    color: var(--gold-light);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 10px 26px rgba(36,25,24,0.22);
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .haptic-badge.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .haptic-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold-light);
+    box-shadow: 0 0 0 4px rgba(226,198,117,0.28);
+  }
+
+  /* Tactile Control Bar */
+  .tactile-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 20px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 26px rgba(36,25,24,0.05);
+  }
+  .tactile-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .toggle-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .toggle-pill[aria-pressed="true"] {
+    border-color: var(--gold);
+    background: rgba(197,155,59,0.1);
+    color: var(--maroon);
+  }
+  .toggle-switch {
+    width: 28px;
+    height: 16px;
+    border-radius: 999px;
+    background: rgba(108,93,88,0.28);
+    position: relative;
+    transition: background 0.25s ease;
+    flex-shrink: 0;
+  }
+  .toggle-switch::after {
+    content: '';
+    position: absolute;
+    top: 2px; left: 2px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+  }
+  .toggle-pill[aria-pressed="true"] .toggle-switch {
+    background: var(--gold-dark);
+  }
+  .toggle-pill[aria-pressed="true"] .toggle-switch::after {
+    transform: translateX(12px);
+  }
+  .tactile-note {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
 
   /* Hero */
   .hero {
@@ -443,7 +585,7 @@
   .world-tile h3 { font-size: 2.3rem; margin-bottom: 10px; }
   .world-tile p { color: rgba(255,255,255,0.88); margin-bottom: 22px; max-width: 440px; }
 
-  /* Kuchipudi Banner */
+  /* Sub Hero */
   .sub-hero {
     padding: 88px 0 70px;
     color: #fff;
@@ -548,22 +690,485 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
-    margin-bottom: 34px;
+    margin-bottom: 26px;
   }
   .filter-btn {
-    padding: 9px 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 16px;
     border-radius: 999px;
-    font-size: 0.82rem;
+    font-size: 0.81rem;
     font-weight: 600;
     border: 1px solid var(--border);
     background: var(--ivory);
     color: var(--muted);
     transition: var(--transition);
   }
+  .filter-btn .count-chip {
+    display: inline-grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    background: rgba(197,155,59,0.16);
+    color: var(--maroon);
+  }
   .filter-btn.active, .filter-btn:hover {
     background: var(--maroon);
     color: #fff;
     border-color: var(--maroon);
+  }
+  .filter-btn.active .count-chip, .filter-btn:hover .count-chip {
+    background: rgba(255,255,255,0.22);
+    color: #fff;
+  }
+
+  /* View Switcher */
+  .view-switcher {
+    display: inline-flex;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--beige);
+    border: 1px solid var(--border);
+    gap: 4px;
+  }
+  .view-pill {
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+    transition: var(--transition);
+  }
+  .view-pill.active {
+    background: var(--maroon);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(91,26,36,0.22);
+  }
+
+  /* ================= TESTIMONIAL STATS STRIP ================= */
+  .reviews-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .rev-stat {
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 16px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(36,25,24,0.04);
+  }
+  .rev-stat strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    color: var(--maroon);
+    line-height: 1.1;
+  }
+  .rev-stat span {
+    font-size: 0.76rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+  }
+
+  /* ================= 3D SPOTLIGHT CARD DECK ================= */
+  .deck-wrapper {
+    position: relative;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 12px 0 8px;
+  }
+  .deck-stage {
+    position: relative;
+    min-height: 360px;
+    perspective: 1200px;
+    touch-action: pan-y;
+    margin-bottom: 22px;
+  }
+  .deck-card {
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+    padding: 34px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease, box-shadow 0.35s ease;
+    will-change: transform, opacity;
+    cursor: grab;
+    overflow: hidden;
+  }
+  .deck-card.dragging {
+    transition: none;
+    cursor: grabbing;
+  }
+  .deck-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), rgba(197,155,59,0.14), transparent 60%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .deck-card:hover::before { opacity: 1; }
+  .deck-card[data-pos="0"] { z-index: 4; opacity: 1; transform: translate3d(0,0,0) scale(1); }
+  .deck-card[data-pos="1"] { z-index: 3; opacity: 0.72; transform: translate3d(0,18px,-40px) scale(0.955); pointer-events: none; }
+  .deck-card[data-pos="2"] { z-index: 2; opacity: 0.42; transform: translate3d(0,34px,-80px) scale(0.91); pointer-events: none; }
+  .deck-card[data-pos="hidden"] { z-index: 1; opacity: 0; transform: translate3d(0,44px,-100px) scale(0.88); pointer-events: none; }
+
+  .deck-card.yoga-accent {
+    border-color: rgba(94,115,96,0.32);
+    background: linear-gradient(165deg, #FFFFFF 0%, #F7FAF6 100%);
+  }
+  .deck-card.kuchipudi-accent {
+    border-color: rgba(197,155,59,0.42);
+    background: linear-gradient(165deg, #FFFDF9 0%, #FAF2E6 100%);
+  }
+
+  .swipe-cue {
+    position: absolute;
+    top: 20px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+    z-index: 10;
+  }
+  .swipe-cue.next {
+    right: 22px;
+    background: rgba(91,26,36,0.9);
+    color: var(--gold-light);
+  }
+  .swipe-cue.prev {
+    left: 22px;
+    background: rgba(61,78,63,0.9);
+    color: #fff;
+  }
+
+  .story-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .story-author-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .story-monogram {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--maroon), var(--gold-dark));
+    color: #fff;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 6px 16px rgba(91,26,36,0.2);
+  }
+  .story-monogram.yoga {
+    background: linear-gradient(135deg, var(--sage), var(--sage-deep));
+    box-shadow: 0 6px 16px rgba(61,78,63,0.2);
+  }
+  .story-author-wrap h4 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .story-author-wrap span {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .verified-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(94,115,96,0.12);
+    color: var(--sage-deep);
+    border: 1px solid rgba(94,115,96,0.28);
+  }
+  .discipline-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .disc-pill {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(197,155,59,0.14);
+    color: var(--maroon);
+    border: 1px solid rgba(197,155,59,0.32);
+  }
+  .disc-pill.yoga {
+    background: var(--sage-soft);
+    color: var(--sage-deep);
+    border-color: rgba(94,115,96,0.3);
+  }
+  .story-quote {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(1.32rem, 2.2vw, 1.72rem);
+    line-height: 1.42;
+    color: var(--ink);
+    margin: 6px 0 22px;
+  }
+  .story-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 14px;
+    border-top: 1px solid rgba(197,155,59,0.2);
+  }
+  .story-action-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition: var(--transition);
+  }
+  .icon-btn:hover { border-color: var(--gold); background: rgba(197,155,59,0.08); }
+  .icon-btn.liked {
+    background: rgba(91,26,36,0.08);
+    border-color: var(--maroon);
+    color: var(--maroon);
+  }
+  .icon-btn.bookmarked {
+    background: rgba(197,155,59,0.16);
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+  }
+  .read-more-link {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--maroon);
+    padding: 7px 12px;
+    border-radius: 999px;
+    transition: var(--transition);
+  }
+  .read-more-link:hover { background: rgba(91,26,36,0.08); }
+
+  /* Deck Controls */
+  .deck-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .deck-nav-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--ivory);
+    color: var(--maroon);
+    display: grid;
+    place-items: center;
+    font-size: 1.15rem;
+    box-shadow: 0 6px 18px rgba(36,25,24,0.07);
+    transition: var(--transition);
+  }
+  .deck-nav-btn:hover {
+    background: var(--maroon);
+    color: #fff;
+    border-color: var(--maroon);
+  }
+  .deck-dots {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .deck-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(197,155,59,0.34);
+    transition: width 0.3s ease, background 0.3s ease;
+    padding: 0;
+  }
+  .deck-dot.active {
+    width: 26px;
+    background: var(--maroon);
+  }
+  .deck-index {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* Bento Grid & Quote Wall */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .bento-card {
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 26px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transition: transform 0.25s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .bento-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 30%), rgba(197,155,59,0.16), transparent 60%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .bento-card:hover::before { opacity: 1; }
+  .bento-card:hover { box-shadow: var(--shadow-lg); border-color: rgba(197,155,59,0.52); }
+  .bento-card.featured {
+    grid-column: span 2;
+    background: linear-gradient(155deg, #FFFDF9 0%, #F8F0E3 100%);
+  }
+  .bento-card.yoga-accent { border-color: rgba(94,115,96,0.28); }
+  .bento-card .story-quote { font-size: 1.24rem; margin: 4px 0 18px; }
+  .bento-card.featured .story-quote { font-size: 1.52rem; }
+
+  .quote-wall {
+    column-count: 2;
+    column-gap: 24px;
+  }
+  .quote-wall-item {
+    break-inside: avoid;
+    margin-bottom: 24px;
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 16px;
+    padding: 26px 28px;
+    box-shadow: var(--shadow);
+  }
+  .quote-wall-item.yoga-accent { border-left-color: var(--sage); }
+
+  /* Floating Heart / Sparkle Particles */
+  .particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 3000;
+    font-size: 1rem;
+    animation: particleRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes particleRise {
+    0% { transform: translate(-50%, -50%) scale(0.6); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25); opacity: 0; }
+  }
+
+  /* Interactive Star Picker */
+  .star-picker {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 0;
+  }
+  .star-btn {
+    font-size: 1.95rem;
+    line-height: 1;
+    color: rgba(197,155,59,0.28);
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.18s ease, text-shadow 0.2s ease;
+    padding: 2px;
+  }
+  .star-btn.active {
+    color: var(--gold);
+    text-shadow: 0 0 14px rgba(197,155,59,0.45);
+  }
+  .star-btn:hover { transform: scale(1.18); }
+  .star-label {
+    margin-left: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--maroon);
+  }
+
+  /* Story Modal Conversation Style */
+  .chat-bubble {
+    background: #F6EFE4;
+    border: 1px solid var(--border);
+    border-radius: 18px 18px 18px 4px;
+    padding: 20px 22px;
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: var(--ink);
+    margin: 14px 0;
+  }
+  .reply-bubble {
+    background: linear-gradient(135deg, #EBF0E9, #E1E9DE);
+    border: 1px solid rgba(94,115,96,0.3);
+    border-radius: 18px 18px 4px 18px;
+    padding: 16px 20px;
+    margin-left: 28px;
+    font-size: 0.92rem;
+    color: var(--sage-deep);
+    animation: fadeIn 0.3s ease;
+  }
+  .reply-bubble strong {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
   }
 
   /* Timezone Widget */
@@ -676,17 +1281,7 @@
     margin-top: 32px;
   }
 
-  /* Empty Review State */
-  .empty-state {
-    text-align: center;
-    padding: 44px 24px;
-    background: var(--ivory);
-    border: 1px dashed var(--border);
-    border-radius: 16px;
-    color: var(--muted);
-  }
-
-  /* Review Card */
+  /* Review Card (Community Star-Rated) */
   .review-card {
     background: var(--ivory);
     border: 1px solid var(--border);
@@ -728,19 +1323,24 @@
   .modal-backdrop.open { display: flex; }
   .modal {
     background: var(--ivory);
-    border-radius: 20px;
-    width: min(820px, 100%);
+    border-radius: 22px;
+    width: min(760px, 100%);
     max-height: 90vh;
     overflow-y: auto;
-    padding: 32px;
+    padding: 34px;
     position: relative;
     box-shadow: var(--shadow-lg);
+    animation: modalPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes modalPop {
+    from { opacity: 0; transform: scale(0.94) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
   }
   .modal-close {
     position: absolute; top: 16px; right: 18px;
-    width: 34px; height: 34px; border-radius: 50%;
+    width: 36px; height: 36px; border-radius: 50%;
     background: rgba(91,26,36,0.1); color: var(--maroon);
-    font-size: 1.2rem; display: grid; place-items: center;
+    font-size: 1.3rem; display: grid; place-items: center;
   }
 
   /* Toast */
@@ -757,6 +1357,8 @@
     z-index: 2500;
     transition: transform 0.35s ease;
     box-shadow: var(--shadow-lg);
+    max-width: 92vw;
+    text-align: center;
   }
   .toast.show { transform: translateX(-50%) translateY(0); }
 
@@ -797,6 +1399,12 @@
     color: rgba(255,253,249,0.62);
   }
 
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-mandala { animation: none; }
+    .deck-card, .bento-card, .tactile, .ripple-wave, .particle { transition: none !important; animation: none !important; }
+  }
+
   /* Responsive */
   @media (max-width: 1024px) {
     .nav-links { display: none; }
@@ -811,17 +1419,25 @@
       box-shadow: var(--shadow);
     }
     .hamburger { display: flex; }
-    .grid-3, .grid-4, .steps-grid, .highlights-grid, .stat-row { grid-template-columns: repeat(2, 1fr); }
+    .grid-3, .grid-4, .steps-grid, .highlights-grid, .stat-row, .reviews-stats, .bento-grid { grid-template-columns: repeat(2, 1fr); }
+    .bento-card.featured { grid-column: span 2; }
     .profile-hero { grid-template-columns: 1fr; }
     .footer-grid { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 680px) {
     .phone-pill { display: none; }
-    .grid-2, .grid-3, .grid-4, .steps-grid, .world-split, .form-grid, .highlights-grid, .footer-grid, .stat-row {
+    .grid-2, .grid-3, .grid-4, .steps-grid, .world-split, .form-grid, .highlights-grid, .footer-grid, .stat-row, .reviews-stats, .bento-grid {
       grid-template-columns: 1fr;
     }
+    .bento-card.featured { grid-column: span 1; }
+    .quote-wall { column-count: 1; }
+    .deck-card { padding: 24px 22px; }
+    .deck-stage { min-height: 410px; }
     .form-card { padding: 22px; }
+    .modal { padding: 24px 20px; }
     section { padding: 54px 0; }
+    .tactile-bar { justify-content: center; text-align: center; }
+    .haptic-badge { left: 14px; bottom: 14px; }
   }
 </style>
 </head>
@@ -852,8 +1468,8 @@
 
       <div class="nav-right">
         <a href="tel:+919390247783" class="phone-pill">+91 93902 47783</a>
-        <button class="profile-avatar" data-nav="about" title="About Tejaswini Gadda" aria-label="About Tejaswini Gadda">TG</button>
-        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+        <button class="profile-avatar tactile" data-nav="about" title="About Tejaswini Gadda" aria-label="About Tejaswini Gadda">TG</button>
+        <button class="hamburger tactile" id="hamburgerBtn" aria-label="Toggle menu">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -876,8 +1492,8 @@
           <h1>Discover the Art of Movement. Experience the Power of Wellness.</h1>
           <p>Explore the timeless beauty of Indian classical dance and the transformative journey of Yoga through personalised online classes, guided by passion, discipline and tradition.</p>
           <div class="hero-actions">
-            <button class="btn btn-gold" data-nav="kuchipudi">Explore Kuchipudi</button>
-            <button class="btn btn-outline-light" data-nav="yoga">Enter the World of Yoga</button>
+            <button class="btn btn-gold tactile" data-nav="kuchipudi">Explore Kuchipudi</button>
+            <button class="btn btn-outline-light tactile" data-nav="yoga">Enter the World of Yoga</button>
           </div>
         </div>
       </section>
@@ -903,14 +1519,35 @@
               <span class="eyebrow">Indian Classical Heritage</span>
               <h3>Kuchipudi Academy</h3>
               <p>Structured online training from foundational steps to expressive repertoire for children and adults worldwide.</p>
-              <button class="btn btn-gold btn-sm" data-nav="kuchipudi">Explore Kuchipudi</button>
+              <button class="btn btn-gold btn-sm tactile" data-nav="kuchipudi">Explore Kuchipudi</button>
             </div>
             <div class="world-tile world-yoga">
               <span class="eyebrow">Calmness &bull; Strength &bull; Balance</span>
               <h3>Separate Yoga World</h3>
               <p>A peaceful sanctuary featuring 10 personalised Yoga programs, Pranayama, meditation, and holistic wellness.</p>
-              <button class="btn btn-sage btn-sm" data-nav="yoga">Enter the World of Yoga</button>
+              <button class="btn btn-sage btn-sm tactile" data-nav="yoga">Enter the World of Yoga</button>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Home Featured Student Voices Spotlight -->
+      <section style="background: #F4EDE3;">
+        <div class="container">
+          <div class="section-head" style="margin-bottom: 28px;">
+            <span class="section-kicker">Verified Student Voices</span>
+            <h2>Stories From Our Community</h2>
+            <p>Swipe, drag, or tap through authentic student reflections from Kuchipudi and Yoga sessions.</p>
+          </div>
+          <div style="display:flex;justify-content:center;margin-bottom:24px;">
+            <button class="toggle-pill tactile" id="homeHapticPill" onclick="toggleHaptics(event)" aria-pressed="true">
+              <span class="toggle-switch"></span>
+              <span>Haptic Feedback</span>
+            </button>
+          </div>
+          <div id="homeDeckMount"></div>
+          <div style="text-align:center;margin-top:26px;">
+            <button class="btn btn-maroon tactile" data-nav="reviews">Explore All 6 Stories &amp; Views</button>
           </div>
         </div>
       </section>
@@ -923,7 +1560,7 @@
           <span class="eyebrow">Classical Dance Academy</span>
           <h1>Kuchipudi: Grace, Rhythm &amp; Storytelling</h1>
           <p>Rooted in the sacred traditions of Andhra Pradesh, Kuchipudi unites intricate footwork, sculptural postures, and expressive abhinaya. Learn live online with personalised mentorship.</p>
-          <button class="btn btn-gold" data-nav="register">Register for a Trial Class</button>
+          <button class="btn btn-gold tactile" data-nav="register">Register for a Trial Class</button>
         </div>
       </div>
 
@@ -976,7 +1613,7 @@
           <span class="eyebrow">TEJAS &bull; Dedicated Yoga Sanctuary</span>
           <h1>Your Journey Towards a Healthier, Stronger and More Peaceful You Begins Here.</h1>
           <p>Discover personalised Yoga programs designed to improve flexibility, strength, breathing, mindfulness and overall well-being.</p>
-          <button class="btn btn-outline-light" onclick="openEnquiry('Yoga')">Enquire About Yoga Programs</button>
+          <button class="btn btn-outline-light tactile" onclick="openEnquiry('Yoga')">Enquire About Yoga Programs</button>
         </div>
       </div>
 
@@ -1038,34 +1675,53 @@
               <p style="color:var(--muted);margin-bottom:16px;">My journey unites two timeless Indian traditions: the disciplined beauty of Kuchipudi classical dance and the holistic healing science of Yoga. Through TEJAS, I guide students across the globe with warmth, authenticity, and structured personal attention.</p>
               <p style="color:var(--muted);margin-bottom:24px;">Whether you are stepping onto a yoga mat for the first time, introducing your child to Indian classical heritage, or preparing for a cultural stage performance, every session is crafted to nurture confidence, health, and inner harmony.</p>
               <div style="display:flex;flex-wrap:wrap;gap:12px;">
-                <button class="btn btn-maroon btn-sm" data-nav="register">Book a Class</button>
-                <button class="btn btn-outline btn-sm" data-nav="collaborations">Invite for Collaboration</button>
+                <button class="btn btn-maroon btn-sm tactile" data-nav="register">Book a Class</button>
+                <button class="btn btn-outline btn-sm tactile" data-nav="collaborations">Invite for Collaboration</button>
               </div>
             </div>
           </div>
 
           <div class="grid-2" style="margin-top:42px;">
             <div class="form-card">
-              <h3 style="color:var(--sage-deep);font-size:1.85rem;margin-bottom:10px;">Yoga Qualifications</h3>
-              <p style="color:var(--muted);margin-bottom:14px;"><strong>Yoga Alliance RYT 200-Hour Certification</strong> — accredited foundational teacher training covering Asana alignment, Pranayama, anatomy, philosophy, and mindful teaching methodology.</p>
-              <p style="font-size:0.84rem;color:var(--muted);margin-bottom:14px;">Upload Yoga certificates, workshops, or additional qualifications (previewed locally in your browser):</p>
-              <input type="file" accept="image/*,.pdf" onchange="handleCertUpload(event, 'Yoga Certificate')" />
+              <h3 style="color:var(--sage-deep);font-size:1.85rem;margin-bottom:12px;">Yoga Qualifications</h3>
+              <p style="color:var(--muted);font-size:0.96rem;line-height:1.75;"><strong>Yoga Alliance RYT 200-Hour Certification</strong> — Completed 200 hours of Yoga Teacher Training (Yoga Alliance Registered) at Bodhi School of Yoga, Hyderabad, India (February 7 – April 1, 2022; credential issued April 2, 2022). Curriculum covered Hatha Yoga Practice &amp; Alignment, Scriptural Study &amp; Philosophy, Ethics &amp; Lifestyle, Yoga Anatomy &amp; Physiology, Teaching Methodology, and Mind Relaxation Techniques.</p>
             </div>
             <div class="form-card">
-              <h3 style="color:var(--maroon);font-size:1.85rem;margin-bottom:10px;">Kuchipudi Journey</h3>
-              <p style="color:var(--muted);margin-bottom:14px;">Dedicated training, stage performances, workshops, and academic diplomas in the classical Kuchipudi tradition, mentoring both young learners and adult enthusiasts worldwide.</p>
-              <p style="font-size:0.84rem;color:var(--muted);margin-bottom:14px;">Upload Kuchipudi diplomas, participation certificates, or performance photos:</p>
-              <input type="file" accept="image/*,.pdf" onchange="handleCertUpload(event, 'Kuchipudi Certificate')" />
+              <h3 style="color:var(--maroon);font-size:1.85rem;margin-bottom:12px;">Kuchipudi Journey</h3>
+              <p style="color:var(--muted);font-size:0.96rem;line-height:1.75;">Structured classical training rooted in Andhra Pradesh tradition, encompassing foundational Adavus, Asamyuta Hastas (mudras), Jatiswaram, Shabdam, expressive Abhinaya, Varnam, and Tarangam repertoire, alongside stage performances, workshops, and individualised online mentorship for children and adults worldwide.</p>
             </div>
           </div>
 
-          <div style="margin-top:46px;">
-            <div class="section-head" style="margin-bottom:26px;">
-              <span class="section-kicker">Verified Credentials</span>
-              <h2>Certificate Gallery</h2>
-              <p>Click any certificate to view full-screen. Private certificate numbers are kept confidential.</p>
+          <div style="margin-top:52px;">
+            <div class="section-head" style="margin-bottom:30px;">
+              <span class="section-kicker">Academic &amp; Artistic Foundation</span>
+              <h2>Training Philosophy &amp; Credentials Overview</h2>
+              <p>A grounded commitment to authentic lineage, mindful instruction, and personal student growth.</p>
             </div>
-            <div class="gallery-grid" id="certGalleryGrid"></div>
+            <div class="grid-3">
+              <div class="card">
+                <div class="card-body">
+                  <span class="section-kicker" style="color:var(--sage);">01 &bull; Yoga</span>
+                  <h3>Accredited Wellness Foundation</h3>
+                  <p style="color:var(--muted);font-size:0.92rem;">Completed the 200-hour Yoga Alliance registered curriculum at Bodhi School of Yoga, Hyderabad, integrating traditional Hatha alignment, anatomy, breathwork, ethics, and restorative relaxation.</p>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-body">
+                  <span class="section-kicker">02 &bull; Dance</span>
+                  <h3>Classical Kuchipudi Pedagogy</h3>
+                  <p style="color:var(--muted);font-size:0.92rem;">Progressive discipline guiding learners from posture, rhythmic precision, and foundational Adavus toward expressive Abhinaya, storytelling, and poised solo stage repertoire.</p>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-body">
+                  <span class="section-kicker">03 &bull; Academy</span>
+                  <h3>Personalised Global Mentorship</h3>
+                  <p style="color:var(--muted);font-size:0.92rem;">Warm, attentive live online instruction across one-to-one, small group, and family formats thoughtfully scheduled for students across international time zones.</p>
+                </div>
+              </div>
+            </div>
+            <p style="text-align:center;color:var(--muted);font-size:0.86rem;margin-top:24px;font-style:italic;">Credentials are presented in text format; official documentation is shared privately upon institutional or event enquiry.</p>
           </div>
         </div>
       </section>
@@ -1075,20 +1731,62 @@
     <div id="view-reviews" class="page-view">
       <section>
         <div class="container">
-          <div class="section-head">
-            <span class="section-kicker">Student Voices</span>
+          <div class="section-head" style="margin-bottom: 30px;">
+            <span class="section-kicker">Verified Student Voices</span>
             <h2>Ratings &amp; Testimonials</h2>
-            <p>We display only genuine, verified student testimonials approved by the administrator before publication.</p>
+            <p>Genuine feedback from our Kuchipudi and Yoga community. Experience each story with interactive views and tactile micro-feedback.</p>
           </div>
 
-          <div class="filter-bar">
-            <button class="filter-btn active" onclick="filterReviews('all', this)">All Reviews</button>
-            <button class="filter-btn" onclick="filterReviews('Yoga', this)">Yoga Reviews</button>
-            <button class="filter-btn" onclick="filterReviews('Kuchipudi', this)">Kuchipudi Reviews</button>
+          <!-- Stats Strip -->
+          <div class="reviews-stats">
+            <div class="rev-stat"><strong id="statStories">6</strong><span>Verified Stories</span></div>
+            <div class="rev-stat"><strong id="statApplause">0</strong><span>Total Applause</span></div>
+            <div class="rev-stat"><strong>Kuchipudi &amp; Yoga</strong><span>Disciplines Covered</span></div>
+            <div class="rev-stat"><strong id="statAvgRating">&mdash;</strong><span>Avg Star Rating</span></div>
           </div>
 
-          <div id="reviewsContainer"></div>
+          <!-- Tactile Control Bar -->
+          <div class="tactile-bar">
+            <div class="tactile-controls">
+              <button class="toggle-pill tactile" id="reviewsHapticToggle" onclick="toggleHaptics(event)" aria-pressed="true">
+                <span class="toggle-switch"></span>
+                <span>Haptics</span>
+              </button>
+              <button class="toggle-pill tactile" id="reviewsSoundToggle" onclick="toggleSound(event)" aria-pressed="false">
+                <span class="toggle-switch"></span>
+                <span>Sound Cue</span>
+              </button>
+              <button class="btn btn-outline btn-sm tactile" onclick="testHapticPulse(event)">Test Pulse</button>
+            </div>
+            <span class="tactile-note">Vibration on supported mobile devices + visual tactile response everywhere</span>
+          </div>
 
+          <!-- Filter Bar & View Switcher -->
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px;">
+            <div class="filter-bar" id="storyFilterBar" style="margin-bottom:0;justify-content:flex-start;"></div>
+            <div class="view-switcher" role="tablist" aria-label="Testimonial layout">
+              <button class="view-pill active tactile" data-layout="deck" onclick="setTestimonialLayout('deck', this)">Card Deck</button>
+              <button class="view-pill tactile" data-layout="bento" onclick="setTestimonialLayout('bento', this)">Bento Grid</button>
+              <button class="view-pill tactile" data-layout="wall" onclick="setTestimonialLayout('wall', this)">Quote Wall</button>
+            </div>
+          </div>
+          <p style="font-size:0.78rem;color:var(--muted);margin-bottom:24px;">
+            Note: Geetha shares feedback on both <strong>Kuchipudi</strong> and <strong>Yoga</strong>, so her story appears meaningfully under both filters.
+          </p>
+
+          <!-- Dynamic Testimonial Showcase -->
+          <div id="testimonialsShowcase"></div>
+
+          <!-- Community Star-Rated Reviews (Approved via Admin) -->
+          <div id="communityReviewsSection" style="margin-top:52px;">
+            <div style="text-align:center;margin-bottom:22px;">
+              <span class="section-kicker">Community Submissions</span>
+              <h3 style="color:var(--maroon);font-size:2rem;">Star-Rated Student Reviews</h3>
+            </div>
+            <div id="reviewsContainer"></div>
+          </div>
+
+          <!-- Interactive Review Submission Form -->
           <div class="form-card" style="margin-top:48px;">
             <h3 style="color:var(--maroon);font-size:1.9rem;margin-bottom:6px;">Submit a Student Review</h3>
             <p style="color:var(--muted);font-size:0.9rem;margin-bottom:22px;">Your review will be submitted for administrator approval before appearing publicly.</p>
@@ -1101,17 +1799,20 @@
                   <option value="Kuchipudi">Kuchipudi</option>
                 </select>
               </div>
-              <div class="form-group"><label>Star Rating *</label>
-                <select name="rating" required>
-                  <option value="5">5 Stars – Excellent</option>
-                  <option value="4">4 Stars – Very Good</option>
-                  <option value="3">3 Stars – Good</option>
-                  <option value="2">2 Stars – Fair</option>
-                  <option value="1">1 Star – Needs Improvement</option>
-                </select>
+              <div class="form-group">
+                <label>Star Rating *</label>
+                <input type="hidden" name="rating" id="ratingInput" value="5" required>
+                <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Star rating">
+                  <button type="button" class="star-btn active" data-value="1" aria-label="1 star">★</button>
+                  <button type="button" class="star-btn active" data-value="2" aria-label="2 stars">★</button>
+                  <button type="button" class="star-btn active" data-value="3" aria-label="3 stars">★</button>
+                  <button type="button" class="star-btn active" data-value="4" aria-label="4 stars">★</button>
+                  <button type="button" class="star-btn active" data-value="5" aria-label="5 stars">★</button>
+                  <span class="star-label" id="starLabel">Excellent</span>
+                </div>
               </div>
               <div class="form-group full"><label>Written Testimonial *</label><textarea name="text" required placeholder="Share your genuine experience with TEJAS..."></textarea></div>
-              <div class="form-group full"><button type="submit" class="btn btn-maroon">Submit Review for Approval</button></div>
+              <div class="form-group full"><button type="submit" class="btn btn-maroon tactile">Submit Review for Approval</button></div>
             </form>
           </div>
         </div>
@@ -1160,7 +1861,7 @@
               </div>
               <div class="form-group full"><label>Preferred Class Timing</label><input name="timing" placeholder="e.g., Weekday mornings or Saturday evenings (your local time)"></div>
               <div class="form-group full"><label>Additional Requirements</label><textarea name="notes" placeholder="Health goals, dance background, or questions..."></textarea></div>
-              <div class="form-group full"><button type="submit" class="btn btn-maroon">Submit Registration Enquiry</button></div>
+              <div class="form-group full"><button type="submit" class="btn btn-maroon tactile">Submit Registration Enquiry</button></div>
             </form>
           </div>
         </div>
@@ -1174,7 +1875,7 @@
           <span class="eyebrow">Performances &bull; Workshops &bull; Partnerships</span>
           <h1>Collaborate With Tejaswini</h1>
           <p>Available for classical Kuchipudi performances, cultural festivals, educational institutions, wedding celebrations, and corporate wellness programs worldwide.</p>
-          <a href="#collabFormBox" class="btn btn-gold">Invite Me to Perform</a>
+          <a href="#collabFormBox" class="btn btn-gold tactile">Invite Me to Perform</a>
         </div>
       </div>
 
@@ -1205,7 +1906,7 @@
               <div class="form-group"><label>Expected Audience</label><input name="audience" placeholder="e.g., 150–300 guests"></div>
               <div class="form-group"><label>Performance Duration</label><input name="duration" placeholder="e.g., 45 minutes"></div>
               <div class="form-group full"><label>Additional Requirements</label><textarea name="notes"></textarea></div>
-              <div class="form-group full"><button type="submit" class="btn btn-gold">INVITE ME TO PERFORM</button></div>
+              <div class="form-group full"><button type="submit" class="btn btn-gold tactile">INVITE ME TO PERFORM</button></div>
             </form>
           </div>
         </div>
@@ -1219,19 +1920,18 @@
           <div class="section-head">
             <span class="section-kicker">Visual Showcase</span>
             <h2>Gallery &amp; Achievements</h2>
-            <p>Explore performances, classes, workshops, certificates, and student milestones. Click any tile for full-screen viewing.</p>
+            <p>Explore performances, classes, workshops, and student milestones. Click any tile for full-screen viewing.</p>
           </div>
           <div class="filter-bar" id="galleryFilters">
-            <button class="filter-btn active" data-cat="All">All</button>
-            <button class="filter-btn" data-cat="Kuchipudi Performances">Kuchipudi Performances</button>
-            <button class="filter-btn" data-cat="Yoga Sessions">Yoga Sessions</button>
-            <button class="filter-btn" data-cat="Student Achievements">Student Achievements</button>
-            <button class="filter-btn" data-cat="Workshops">Workshops</button>
-            <button class="filter-btn" data-cat="Certificates">Certificates</button>
-            <button class="filter-btn" data-cat="Events and Collaborations">Events and Collaborations</button>
+            <button class="filter-btn active tactile" data-cat="All">All</button>
+            <button class="filter-btn tactile" data-cat="Kuchipudi Performances">Kuchipudi Performances</button>
+            <button class="filter-btn tactile" data-cat="Yoga Sessions">Yoga Sessions</button>
+            <button class="filter-btn tactile" data-cat="Student Achievements">Student Achievements</button>
+            <button class="filter-btn tactile" data-cat="Workshops">Workshops</button>
+            <button class="filter-btn tactile" data-cat="Events and Collaborations">Events and Collaborations</button>
           </div>
           <div style="text-align:center;margin-bottom:28px;">
-            <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+            <label class="btn btn-outline btn-sm tactile" style="cursor:pointer;">
               + Preview Local Image Upload
               <input type="file" accept="image/*" style="display:none;" onchange="handleGalleryUpload(event)" />
             </label>
@@ -1259,15 +1959,15 @@
                 <li><strong>Instagram:</strong> <span id="displayInsta">[Add your Instagram handle]</span></li>
                 <li><strong>YouTube:</strong> <span id="displayYT">[Add your YouTube channel]</span></li>
               </ul>
-              <a class="btn btn-maroon btn-sm" style="margin-top:14px;" href="https://wa.me/919390247783" target="_blank" rel="noopener">Chat on WhatsApp</a>
+              <a class="btn btn-maroon btn-sm tactile" style="margin-top:14px;" href="https://wa.me/919390247783" target="_blank" rel="noopener">Chat on WhatsApp</a>
             </div>
             <div class="form-card">
               <h3 style="color:var(--maroon);font-size:1.8rem;margin-bottom:16px;">Contact Directly</h3>
               <p style="color:var(--muted);margin-bottom:20px;">For classes, trial sessions, workshops, or collaborations, contact Tejaswini directly by WhatsApp, phone, or email.</p>
               <div style="display:flex;flex-wrap:wrap;gap:12px;">
-                <a class="btn btn-gold" href="https://wa.me/919390247783" target="_blank" rel="noopener">WhatsApp</a>
-                <a class="btn btn-outline" href="tel:+919390247783">Call Now</a>
-                <a class="btn btn-outline" id="contactEmailButton" href="mailto:">Send Email</a>
+                <a class="btn btn-gold tactile" href="https://wa.me/919390247783" target="_blank" rel="noopener">WhatsApp</a>
+                <a class="btn btn-outline tactile" href="tel:+919390247783">Call Now</a>
+                <a class="btn btn-outline tactile" id="contactEmailButton" href="mailto:">Send Email</a>
               </div>
             </div>
           </div>
@@ -1320,20 +2020,291 @@
   </footer>
 
   <!-- FLOATING WHATSAPP -->
-  <a class="whatsapp-float" title="WhatsApp Contact" href="https://wa.me/919390247783" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">✆</a>
+  <a class="whatsapp-float tactile" title="WhatsApp Contact" href="https://wa.me/919390247783" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">✆</a>
+
+  <!-- HAPTIC PULSE BADGE -->
+  <div class="haptic-badge" id="hapticBadge" aria-hidden="true">
+    <span class="haptic-dot"></span>
+    <span>Felt</span>
+  </div>
 
   <!-- GENERAL MODAL -->
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal" id="modalContent">
-      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <button class="modal-close tactile" onclick="closeModal()" aria-label="Close modal">&times;</button>
       <div id="modalBody"></div>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+  /* ================= UTILITIES ================= */
+  const escapeHtml = (str) => String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+  const prefersReducedMotion = () =>
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const loadStore = (key, fallback) => {
+    try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+  };
+  const saveStore = (key, val) => {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+  };
+
+  /* ================= HAPTICS & TACTILE ENGINE ================= */
+  let hapticSettings = {
+    enabled: loadStore('tejas_haptics', true),
+    sound: loadStore('tejas_sound', false)
+  };
+  let audioCtx = null;
+  let hapticBadgeTimer = null;
+
+  function playSoundCue(type = 'tap') {
+    if (!hapticSettings.sound || prefersReducedMotion()) return;
+    try {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (!audioCtx) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      const freqMap = {
+        tap: 520,
+        selection: 620,
+        swipe: 440,
+        medium: 360,
+        heart: 660,
+        success: 587,
+        error: 220
+      };
+      const baseFreq = freqMap[type] || 520;
+      osc.frequency.setValueAtTime(baseFreq, now);
+      if (type === 'success' || type === 'heart') {
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.25, now + 0.08);
+      }
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.032, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + (type === 'success' ? 0.18 : 0.085));
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.2);
+    } catch {}
+  }
+
+  function showHapticBadge(label = 'Felt') {
+    const badge = document.getElementById('hapticBadge');
+    if (!badge) return;
+    badge.querySelector('span:last-child').textContent = label;
+    badge.classList.add('show');
+    clearTimeout(hapticBadgeTimer);
+    hapticBadgeTimer = setTimeout(() => badge.classList.remove('show'), 750);
+  }
+
+  function spawnRipple(target, evt, tone = 'gold') {
+    if (!target || prefersReducedMotion()) return;
+    const rect = target.getBoundingClientRect();
+    const x = evt && evt.clientX ? evt.clientX - rect.left : rect.width / 2;
+    const y = evt && evt.clientY ? evt.clientY - rect.top : rect.height / 2;
+    const wave = document.createElement('span');
+    wave.className = 'ripple-wave' + (tone === 'sage' ? ' sage' : '');
+    const size = Math.max(rect.width, rect.height) * 0.45;
+    wave.style.width = size + 'px';
+    wave.style.height = size + 'px';
+    wave.style.left = x + 'px';
+    wave.style.top = y + 'px';
+    target.appendChild(wave);
+    setTimeout(() => wave.remove(), 650);
+  }
+
+  function spawnParticles(x, y, symbols = ['♥', '✦', '✧'], count = 8) {
+    if (prefersReducedMotion()) return;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('span');
+      p.className = 'particle';
+      p.textContent = symbols[i % symbols.length];
+      p.style.left = x + 'px';
+      p.style.top = y + 'px';
+      p.style.color = i % 2 === 0 ? '#C59B3B' : '#5B1A24';
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+      const dist = 34 + Math.random() * 42;
+      p.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+      p.style.setProperty('--dy', `${Math.sin(angle) * dist - 22}px`);
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 880);
+    }
+  }
+
+  const Haptics = {
+    trigger(preset = 'tap', el = null, evt = null) {
+      if (!hapticSettings.enabled) return;
+      const patterns = {
+        tap: 8,
+        selection: 10,
+        swipe: 12,
+        medium: 18,
+        heart: [10, 28, 12],
+        success: [14, 30, 18],
+        error: [24, 38, 24]
+      };
+      const pattern = patterns[preset] ?? 8;
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        try { navigator.vibrate(pattern); } catch {}
+      }
+      if (el) {
+        spawnRipple(el, evt, el.classList.contains('btn-sage') ? 'sage' : 'gold');
+        if (!prefersReducedMotion()) {
+          el.classList.remove('haptic-pulse-flash');
+          void el.offsetWidth;
+          el.classList.add('haptic-pulse-flash');
+        }
+      }
+      playSoundCue(preset);
+      showHapticBadge(preset === 'heart' ? 'Applauded' : preset === 'success' ? 'Sent' : 'Felt');
+    },
+    star(n, el = null, evt = null) {
+      if (!hapticSettings.enabled) return;
+      const ms = 6 + n * 3;
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        try { navigator.vibrate(ms); } catch {}
+      }
+      playSoundCue('selection');
+      if (el && !prefersReducedMotion()) {
+        el.classList.remove('haptic-pulse-flash');
+        void el.offsetWidth;
+        el.classList.add('haptic-pulse-flash');
+      }
+      showHapticBadge(`${n} Star${n > 1 ? 's' : ''}`);
+    }
+  };
+
+  function syncHapticToggles() {
+    ['homeHapticPill', 'reviewsHapticToggle'].forEach(id => {
+      const btn = document.getElementById(id);
+      if (btn) btn.setAttribute('aria-pressed', String(hapticSettings.enabled));
+    });
+    const sBtn = document.getElementById('reviewsSoundToggle');
+    if (sBtn) sBtn.setAttribute('aria-pressed', String(hapticSettings.sound));
+  }
+
+  function toggleHaptics(evt) {
+    hapticSettings.enabled = !hapticSettings.enabled;
+    saveStore('tejas_haptics', hapticSettings.enabled);
+    syncHapticToggles();
+    if (hapticSettings.enabled) {
+      Haptics.trigger('medium', evt.currentTarget, evt);
+      showToast('Haptic & visual tactile feedback enabled.');
+    } else {
+      showToast('Haptic feedback turned off.');
+    }
+  }
+
+  function toggleSound(evt) {
+    hapticSettings.sound = !hapticSettings.sound;
+    saveStore('tejas_sound', hapticSettings.sound);
+    syncHapticToggles();
+    if (hapticSettings.sound) {
+      playSoundCue('success');
+      showToast('Subtle sound cues enabled.');
+    } else {
+      showToast('Sound cues turned off.');
+    }
+  }
+
+  function testHapticPulse(evt) {
+    Haptics.trigger('heart', evt.currentTarget, evt);
+    const rect = evt.currentTarget.getBoundingClientRect();
+    spawnParticles(rect.left + rect.width / 2, rect.top, ['✦', '●', '✧'], 6);
+  }
+
+  // Global gentle ripple on .tactile elements
+  document.addEventListener('pointerdown', e => {
+    const t = e.target.closest('.tactile');
+    if (t && !t.classList.contains('icon-btn')) {
+      spawnRipple(t, e, t.classList.contains('btn-sage') ? 'sage' : 'gold');
+    }
+  });
+
   /* ================= STATE & SEED DATA ================= */
+  const verifiedTestimonials = [
+    {
+      id: 't1',
+      author: 'Geetha',
+      monogram: 'G',
+      subtitle: 'Kuchipudi & Yoga • Group Feedback',
+      tags: ['Kuchipudi', 'Yoga'],
+      primary: 'Kuchipudi',
+      highlight: "I've always dreamed of learning Kuchipudi and becoming certified, and I'm so happy to finally have the opportunity to pursue that dream.",
+      fullText: "Hi everyone, I'm Geetha! 😊 I'd like to share my experience with the yoga and dance classes. I've been attending the dance classes for the past two weeks, and it has been an amazing experience. I've always dreamed of learning Kuchipudi and becoming certified, and I'm so happy to finally have the opportunity to pursue that dream. The teacher is very welcoming, friendly, and well-trained.",
+      reply: 'Tqsm geetha garu..this means a lot 🙏❤️'
+    },
+    {
+      id: 't2',
+      author: 'Verified Student',
+      monogram: 'Y',
+      subtitle: 'Gym-to-Yoga Journey • 8:03 PM',
+      tags: ['Yoga', 'Balance & Calm'],
+      primary: 'Yoga',
+      highlight: 'Yoga is not only helping me physically with flexibility, balance, and strength, but it also makes me feel calmer mentally.',
+      fullText: "Hello, Just wanted to share feedback from my side of yoga sessions. I used to go to the gym regularly, but at some point I stopped and decided to try yoga instead. I'm really glad I made that change. The yoga sessions have been really good, and I enjoy learning and practicing the different asanas. I feel like yoga is not only helping me physically with flexibility, balance, and strength, but it also makes me feel calmer mentally. After the sessions, I feel more relaxed and refreshed, and it really helps reduce stress and clear my mind. I'm enjoying the overall experience and looking forward to continuing my yoga journey.",
+      reply: "Thank you so much for sharing this.....I'm so happy to see how yoga is helping you both physically and mentally. Keep practicing, keep growing, and enjoy your yoga journey! 🧘‍♀️❤️"
+    },
+    {
+      id: 't3',
+      author: 'Morning Batch Student',
+      monogram: 'M',
+      subtitle: 'Yoga Journey • 8:18 AM',
+      tags: ['Yoga', 'Balance & Calm'],
+      primary: 'Yoga',
+      highlight: 'Even though I have bad days or the stress I carry in my heart ..... is slowly vanishing bcz of this journey ✨',
+      fullText: "Dear mam, Even though I have bad days or the stress I carry in my heart ..... is slowly vanishing bcz of this journey ✨ Even though I feel like not getting up in the early mornings, the satisfaction which I'm getting at the end is absolutely what I needed ✨ I'm kind of a person who needs Zumba or too active too energetic, but this journey is teaching me to be patient, challenging me with the countdowns u give me ✨ Happy to say I observe that huge decrease in my anxiety pressures and panic attacks at nights ✨ Which I never opened ✨ Learning patience with u all. Thank you. Felt like expressing my inner version today ✨",
+      reply: ''
+    },
+    {
+      id: 't4',
+      author: 'First-Day Student',
+      monogram: 'F',
+      subtitle: 'Yoga Session • 8:20 AM',
+      tags: ['Yoga', 'First Day'],
+      primary: 'Yoga',
+      highlight: 'I was doubting myself will I able to do it .... But my yoga mam made me comfortable..... first day was so relaxing and enthusiastic ✨',
+      fullText: 'Good morning. Today was my first day. I was doubting myself will I able to do it .... But my yoga mam made me comfortable..... first day was so relaxing and enthusiastic ✨ I hope this journey continues further. Thank u mam',
+      reply: "Thank you so much! I'm so glad you enjoyed your first class. Every journey begins with the first step, and you've already taken it. Looking forward to seeing you in the next session!"
+    },
+    {
+      id: 't5',
+      author: 'First-Day Student',
+      monogram: 'I',
+      subtitle: 'Interactive Yoga Class • 10:18 AM',
+      tags: ['Yoga', 'First Day'],
+      primary: 'Yoga',
+      highlight: 'And I really felt very relaxing and u were so calm and patient towards us. I am glad to join such interactive classes.',
+      fullText: 'Good morning Mam as today is my first day. And I really felt very relaxing and u were so calm and patient towards us. Hope we continue this journey like this Mam iam glad to join such interactive classes. Thank you Mam 🥰',
+      reply: "Thank you so much! 🥺💚 I'm so happy you enjoyed your first class. Looking forward to continuing this beautiful journey together. See you in the next session! 🧘‍♀️✨❤️"
+    },
+    {
+      id: 't6',
+      author: 'Morning Yoga Student',
+      monogram: 'C',
+      subtitle: 'Post-Class Feedback • 7:30 AM',
+      tags: ['Yoga', 'First Day'],
+      primary: 'Yoga',
+      highlight: 'mam i just felt so so so amazing after the yoga class that just ended now ! 😃 and i wish to continue further',
+      fullText: 'mam i just felt so so so amazing after the yoga class that just ended now ! 😃 and i wish to continue further',
+      reply: ''
+    }
+  ];
+
   const kuchipudiCourses = [
     { name: 'Beginner Foundation', age: 'Children (5+) & Adults', level: 'Beginner', format: '1:1 / Small Group', grad: 'linear-gradient(135deg,#5B1A24,#9B7523)', objectives: 'Posture, basic Adavus, hand mudras (Asamyuta Hastas), rhythmic clapping & foundational grace.' },
     { name: 'Intermediate Repertoire', age: 'Children (8+) & Adults', level: 'Intermediate', format: '1:1 / Small Group / Weekend', grad: 'linear-gradient(135deg,#3D0E16,#7A2431)', objectives: 'Jatiswaram, Shabdam, expressive Abhinaya, rhythmic variations and stage confidence.' },
@@ -1359,34 +2330,32 @@
     { cat: 'Yoga Sessions', title: 'Morning Hatha Practice', bg: 'linear-gradient(135deg,#3D4E3F,#8C7A68)' },
     { cat: 'Student Achievements', title: 'Global Student Showcase', bg: 'linear-gradient(135deg,#5B1A24,#6E5345)' },
     { cat: 'Workshops', title: 'Abhinaya & Rhythm Intensive', bg: 'linear-gradient(135deg,#4A121C,#C59B3B)' },
-    { cat: 'Certificates', title: 'Yoga Alliance RYT 200', bg: 'linear-gradient(135deg,#2D3B2F,#5E7360)' },
     { cat: 'Events and Collaborations', title: 'Cultural Festival Invitation', bg: 'linear-gradient(135deg,#6E2B35,#3D0E16)' }
   ];
 
-  const loadStore = (key, fallback) => {
-    try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
-  };
-  const saveStore = (key, val) => localStorage.setItem(key, JSON.stringify(val));
-
   let state = {
-    reviews: loadStore('tejas_reviews', []), // NO fake reviews seeded
+    reviews: loadStore('tejas_reviews', []), // NO fake star reviews seeded
     enquiries: loadStore('tejas_enquiries', []),
     collabs: loadStore('tejas_collabs', []),
     gallery: loadStore('tejas_gallery', defaultGallery),
-    certs: loadStore('tejas_certs', [
-      { title: 'Yoga Alliance RYT 200-Hour Certification', type: 'Yoga Qualification' },
-      { title: 'Kuchipudi Training & Performance Diploma', type: 'Kuchipudi Credential' }
-    ]),
+    applause: loadStore('tejas_applause', {}), // { t1: 1, ... }
+    likedIds: loadStore('tejas_liked_ids', []),
+    bookmarks: loadStore('tejas_bookmarks', []),
     contact: loadStore('tejas_contact', {
-      phone: '[Add your business phone number]',
+      phone: '+91 93902 47783',
       email: '[Add your business email]',
       insta: '[Add your Instagram handle]',
       yt: '[Add your YouTube channel]'
     })
   };
-
-  // Use the confirmed business phone/WhatsApp number.
   state.contact.phone = '+91 93902 47783';
+
+  let currentStoryFilter = 'All Stories';
+  let currentLayout = 'deck';
+  let deckIndex = 0;
+  let homeDeckIndex = 0;
+  let deckAutoTimer = null;
+  let deckAutoPaused = false;
 
   /* ================= NAVIGATION ================= */
   function navigate(view) {
@@ -1406,96 +2375,506 @@
     const navEl = e.target.closest('[data-nav]');
     if (navEl) {
       e.preventDefault();
+      Haptics.trigger('tap', navEl, e);
       navigate(navEl.dataset.nav);
     }
   });
-  document.getElementById('hamburgerBtn').onclick = () => {
+  document.getElementById('hamburgerBtn').onclick = (e) => {
+    Haptics.trigger('tap', e.currentTarget, e);
     document.getElementById('navLinks').classList.toggle('mobile-open');
   };
+
+  /* ================= TESTIMONIAL HELPERS ================= */
+  function getFilteredStories() {
+    if (currentStoryFilter === 'All Stories') return verifiedTestimonials;
+    return verifiedTestimonials.filter(t => t.tags.includes(currentStoryFilter));
+  }
+
+  function updateReviewStats() {
+    const totalApplause = Object.values(state.applause).reduce((s, n) => s + Number(n || 0), 0);
+    const statStories = document.getElementById('statStories');
+    const statApplause = document.getElementById('statApplause');
+    const statAvgRating = document.getElementById('statAvgRating');
+    if (statStories) statStories.textContent = String(verifiedTestimonials.length);
+    if (statApplause) statApplause.textContent = String(totalApplause);
+    if (statAvgRating) {
+      const approved = state.reviews.filter(r => r.approved);
+      statAvgRating.textContent = approved.length
+        ? (approved.reduce((s, r) => s + Number(r.rating), 0) / approved.length).toFixed(1) + '★'
+        : '—';
+    }
+  }
+
+  function toggleApplaud(id, btn, evt) {
+    if (evt) evt.stopPropagation();
+    const isLiked = state.likedIds.includes(id);
+    if (isLiked) {
+      state.likedIds = state.likedIds.filter(x => x !== id);
+      state.applause[id] = Math.max(0, (state.applause[id] || 0) - 1);
+      Haptics.trigger('tap', btn, evt);
+    } else {
+      state.likedIds.push(id);
+      state.applause[id] = (state.applause[id] || 0) + 1;
+      Haptics.trigger('heart', btn, evt);
+      const rect = btn ? btn.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+      spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, ['♥', '✦', '✧'], 7);
+    }
+    saveStore('tejas_liked_ids', state.likedIds);
+    saveStore('tejas_applause', state.applause);
+    updateReviewStats();
+    renderAllTestimonialViews();
+  }
+
+  function toggleBookmark(id, btn, evt) {
+    if (evt) evt.stopPropagation();
+    if (state.bookmarks.includes(id)) {
+      state.bookmarks = state.bookmarks.filter(x => x !== id);
+      Haptics.trigger('tap', btn, evt);
+      showToast('Removed from saved stories.');
+    } else {
+      state.bookmarks.push(id);
+      Haptics.trigger('selection', btn, evt);
+      showToast('Story saved for quick reading.');
+    }
+    saveStore('tejas_bookmarks', state.bookmarks);
+    renderAllTestimonialViews();
+  }
+
+  function buildFilterBar() {
+    const categories = ['All Stories', 'Kuchipudi', 'Yoga', 'First Day', 'Balance & Calm'];
+    const bar = document.getElementById('storyFilterBar');
+    if (!bar) return;
+    bar.innerHTML = categories.map(cat => {
+      const count = cat === 'All Stories'
+        ? verifiedTestimonials.length
+        : verifiedTestimonials.filter(t => t.tags.includes(cat)).length;
+      return `<button class="filter-btn tactile ${currentStoryFilter === cat ? 'active' : ''}" onclick="setStoryFilter('${escapeHtml(cat)}', this, event)">
+        <span>${escapeHtml(cat)}</span>
+        <span class="count-chip">${count}</span>
+      </button>`;
+    }).join('');
+  }
+
+  function setStoryFilter(cat, btn, evt) {
+    Haptics.trigger('selection', btn, evt);
+    currentStoryFilter = cat;
+    deckIndex = 0;
+    buildFilterBar();
+    renderTestimonialsShowcase();
+  }
+
+  function setTestimonialLayout(layout, btn) {
+    Haptics.trigger('selection', btn);
+    currentLayout = layout;
+    document.querySelectorAll('.view-pill').forEach(p => p.classList.toggle('active', p.dataset.layout === layout));
+    renderTestimonialsShowcase();
+  }
+
+  function cardInnerMarkup(t, quoteClass = 'story-quote') {
+    const isLiked = state.likedIds.includes(t.id);
+    const isSaved = state.bookmarks.includes(t.id);
+    const count = state.applause[t.id] || 0;
+    const monoClass = t.primary === 'Yoga' ? 'story-monogram yoga' : 'story-monogram';
+    return `
+      <div>
+        <div class="story-head">
+          <div class="story-author-wrap">
+            <div class="${monoClass}">${escapeHtml(t.monogram)}</div>
+            <div>
+              <h4>${escapeHtml(t.author)}</h4>
+              <span>${escapeHtml(t.subtitle)}</span>
+            </div>
+          </div>
+          <span class="verified-chip">✓ Verified Student Feedback</span>
+        </div>
+        <div class="discipline-pills">
+          ${t.tags.map(tag => `<span class="disc-pill ${tag === 'Yoga' || tag === 'Balance & Calm' ? 'yoga' : ''}">${escapeHtml(tag)}</span>`).join('')}
+        </div>
+        <p class="${quoteClass}">&ldquo;${escapeHtml(t.highlight)}&rdquo;</p>
+      </div>
+      <div class="story-actions">
+        <div class="story-action-group">
+          <button type="button" class="icon-btn tactile ${isLiked ? 'liked' : ''}" onclick="toggleApplaud('${t.id}', this, event)" aria-label="Applaud this story">
+            <span>${isLiked ? '♥' : '♡'}</span>
+            <span>${count}</span>
+          </button>
+          <button type="button" class="icon-btn tactile ${isSaved ? 'bookmarked' : ''}" onclick="toggleBookmark('${t.id}', this, event)" aria-label="${isSaved ? 'Remove bookmark' : 'Bookmark story'}">
+            <span>${isSaved ? '★' : '☆'}</span>
+            <span>${isSaved ? 'Saved' : 'Save'}</span>
+          </button>
+        </div>
+        <button type="button" class="read-more-link tactile" onclick="openStoryModal('${t.id}', event)">Read Full Message →</button>
+      </div>
+    `;
+  }
+
+  function renderDeck(mountEl, items, isHome = false) {
+    if (!mountEl) return;
+    if (!items.length) {
+      mountEl.innerHTML = `<div class="empty-state"><p>No stories match this filter.</p></div>`;
+      return;
+    }
+    const idx = isHome ? (homeDeckIndex % items.length) : (deckIndex % items.length);
+    const ordered = items.map((t, i) => {
+      const diff = (i - idx + items.length) % items.length;
+      const pos = diff === 0 ? '0' : diff === 1 ? '1' : diff === 2 ? '2' : 'hidden';
+      return { t, pos };
+    });
+
+    const stageId = isHome ? 'homeDeckStage' : 'reviewsDeckStage';
+    mountEl.innerHTML = `
+      <div class="deck-wrapper" onmouseenter="deckAutoPaused=true" onmouseleave="deckAutoPaused=false">
+        <div class="deck-stage" id="${stageId}">
+          <span class="swipe-cue prev">← Prev</span>
+          <span class="swipe-cue next">Next →</span>
+          ${ordered.map(({ t, pos }) => `
+            <article class="deck-card ${t.primary === 'Yoga' ? 'yoga-accent' : 'kuchipudi-accent'}" data-pos="${pos}" data-id="${t.id}">
+              ${cardInnerMarkup(t)}
+            </article>
+          `).join('')}
+        </div>
+        <div class="deck-controls">
+          <button type="button" class="deck-nav-btn tactile" onclick="stepDeck(${isHome ? 'true' : 'false'}, -1, this, event)" aria-label="Previous testimonial">←</button>
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div class="deck-dots">
+              ${items.map((_, i) => `<button type="button" class="deck-dot ${i === idx ? 'active' : ''}" onclick="jumpDeck(${isHome ? 'true' : 'false'}, ${i}, event)" aria-label="Go to testimonial ${i + 1}"></button>`).join('')}
+            </div>
+            <span class="deck-index">${String(idx + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}</span>
+          </div>
+          <button type="button" class="deck-nav-btn tactile" onclick="stepDeck(${isHome ? 'true' : 'false'}, 1, this, event)" aria-label="Next testimonial">→</button>
+        </div>
+      </div>
+    `;
+    bindDeckDrag(document.getElementById(stageId), isHome);
+  }
+
+  function stepDeck(isHome, delta, btn = null, evt = null) {
+    const items = isHome ? verifiedTestimonials : getFilteredStories();
+    if (!items.length) return;
+    if (isHome) {
+      homeDeckIndex = (homeDeckIndex + delta + items.length) % items.length;
+    } else {
+      deckIndex = (deckIndex + delta + items.length) % items.length;
+    }
+    Haptics.trigger('swipe', btn, evt);
+    if (isHome) renderHomeDeck();
+    else renderTestimonialsShowcase();
+  }
+
+  function jumpDeck(isHome, i, evt) {
+    if (isHome) homeDeckIndex = i;
+    else deckIndex = i;
+    Haptics.trigger('selection', evt.currentTarget, evt);
+    if (isHome) renderHomeDeck();
+    else renderTestimonialsShowcase();
+  }
+
+  function bindDeckDrag(stage, isHome) {
+    if (!stage) return;
+    const activeCard = stage.querySelector('.deck-card[data-pos="0"]');
+    if (!activeCard) return;
+    const cuePrev = stage.querySelector('.swipe-cue.prev');
+    const cueNext = stage.querySelector('.swipe-cue.next');
+
+    let startX = 0, currentX = 0, dragging = false, thresholdCrossed = false;
+    const THRESHOLD = 85;
+
+    activeCard.addEventListener('pointermove', e => {
+      if (dragging) return;
+      const rect = activeCard.getBoundingClientRect();
+      activeCard.style.setProperty('--mx', `${((e.clientX - rect.left) / rect.width) * 100}%`);
+      activeCard.style.setProperty('--my', `${((e.clientY - rect.top) / rect.height) * 100}%`);
+    });
+
+    activeCard.addEventListener('pointerdown', e => {
+      if (e.target.closest('button, a')) return;
+      dragging = true;
+      thresholdCrossed = false;
+      startX = e.clientX;
+      currentX = 0;
+      activeCard.classList.add('dragging');
+      activeCard.setPointerCapture(e.pointerId);
+    });
+
+    activeCard.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      currentX = e.clientX - startX;
+      const rot = currentX * 0.045;
+      activeCard.style.transform = `translate3d(${currentX}px, 0, 0) rotate(${rot}deg)`;
+      const ratio = Math.min(1, Math.abs(currentX) / THRESHOLD);
+      if (currentX < 0) {
+        cueNext.style.opacity = ratio;
+        cuePrev.style.opacity = 0;
+      } else {
+        cuePrev.style.opacity = ratio;
+        cueNext.style.opacity = 0;
+      }
+      if (!thresholdCrossed && Math.abs(currentX) >= THRESHOLD) {
+        thresholdCrossed = true;
+        Haptics.trigger('tap');
+      }
+    });
+
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      activeCard.classList.remove('dragging');
+      cueNext.style.opacity = 0;
+      cuePrev.style.opacity = 0;
+      if (currentX <= -THRESHOLD) {
+        stepDeck(isHome, 1);
+      } else if (currentX >= THRESHOLD) {
+        stepDeck(isHome, -1);
+      } else {
+        activeCard.style.transform = '';
+      }
+    };
+    activeCard.addEventListener('pointerup', endDrag);
+    activeCard.addEventListener('pointercancel', endDrag);
+  }
+
+  function bindCardTilt(container) {
+    if (!container || prefersReducedMotion()) return;
+    container.querySelectorAll('.bento-card').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        card.style.setProperty('--mx', `${x * 100}%`);
+        card.style.setProperty('--my', `${y * 100}%`);
+        const rx = (0.5 - y) * 6;
+        const ry = (x - 0.5) * 6;
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  function renderHomeDeck() {
+    renderDeck(document.getElementById('homeDeckMount'), verifiedTestimonials, true);
+  }
+
+  function renderTestimonialsShowcase() {
+    const mount = document.getElementById('testimonialsShowcase');
+    if (!mount) return;
+    const items = getFilteredStories();
+    if (currentLayout === 'deck') {
+      renderDeck(mount, items, false);
+    } else if (currentLayout === 'bento') {
+      mount.innerHTML = `
+        <div class="bento-grid">
+          ${items.map((t, i) => `
+            <article class="bento-card ${i === 0 && items.length >= 3 ? 'featured' : ''} ${t.primary === 'Yoga' ? 'yoga-accent' : ''}">
+              ${cardInnerMarkup(t)}
+            </article>
+          `).join('')}
+        </div>
+      `;
+      bindCardTilt(mount);
+    } else {
+      mount.innerHTML = `
+        <div class="quote-wall">
+          ${items.map(t => `
+            <article class="quote-wall-item ${t.primary === 'Yoga' ? 'yoga-accent' : ''}">
+              ${cardInnerMarkup(t)}
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+  }
+
+  function renderAllTestimonialViews() {
+    renderHomeDeck();
+    renderTestimonialsShowcase();
+  }
+
+  function openStoryModal(id, evt = null) {
+    if (evt) evt.stopPropagation();
+    const idx = verifiedTestimonials.findIndex(t => t.id === id);
+    if (idx === -1) return;
+    const t = verifiedTestimonials[idx];
+    const isLiked = state.likedIds.includes(t.id);
+    const count = state.applause[t.id] || 0;
+    const prevId = verifiedTestimonials[(idx - 1 + verifiedTestimonials.length) % verifiedTestimonials.length].id;
+    const nextId = verifiedTestimonials[(idx + 1) % verifiedTestimonials.length].id;
+
+    Haptics.trigger('tap', evt ? evt.currentTarget : null, evt);
+    openModal(`
+      <div class="story-head" style="padding-right:34px;">
+        <div class="story-author-wrap">
+          <div class="${t.primary === 'Yoga' ? 'story-monogram yoga' : 'story-monogram'}">${escapeHtml(t.monogram)}</div>
+          <div>
+            <h4>${escapeHtml(t.author)}</h4>
+            <span>${escapeHtml(t.subtitle)}</span>
+          </div>
+        </div>
+        <span class="verified-chip">✓ Verified Student Feedback</span>
+      </div>
+      <div class="discipline-pills">
+        ${t.tags.map(tag => `<span class="disc-pill ${tag === 'Yoga' || tag === 'Balance & Calm' ? 'yoga' : ''}">${escapeHtml(tag)}</span>`).join('')}
+      </div>
+      <div class="chat-bubble">${escapeHtml(t.fullText)}</div>
+      ${t.reply ? `
+        <div style="margin:12px 0;">
+          <button type="button" class="btn btn-outline-sage btn-sm tactile" onclick="toggleModalReply(this)">Show Teacher's Reply</button>
+          <div id="modalReplyBox" style="display:none;margin-top:12px;">
+            <div class="reply-bubble">
+              <strong>Tejaswini Gadda replied</strong>
+              ${escapeHtml(t.reply)}
+            </div>
+          </div>
+        </div>
+      ` : ''}
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding-top:16px;border-top:1px solid var(--border);">
+        <button type="button" class="icon-btn tactile ${isLiked ? 'liked' : ''}" onclick="toggleApplaud('${t.id}', this, event);openStoryModal('${t.id}');">
+          <span>${isLiked ? '♥' : '♡'}</span>
+          <span>Applaud (${count})</span>
+        </button>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-outline btn-sm tactile" onclick="openStoryModal('${prevId}', event)">← Prev</button>
+          <button type="button" class="btn btn-maroon btn-sm tactile" onclick="openStoryModal('${nextId}', event)">Next →</button>
+        </div>
+      </div>
+    `);
+  }
+
+  function toggleModalReply(btn) {
+    const box = document.getElementById('modalReplyBox');
+    if (!box) return;
+    const isHidden = box.style.display === 'none';
+    box.style.display = isHidden ? 'block' : 'none';
+    btn.textContent = isHidden ? "Hide Teacher's Reply" : "Show Teacher's Reply";
+    Haptics.trigger('selection', btn);
+  }
+
+  // Keyboard arrow navigation for active deck
+  document.addEventListener('keydown', e => {
+    if (document.getElementById('modalBackdrop').classList.contains('open')) return;
+    if (e.target.matches('input, textarea, select')) return;
+    const reviewsActive = document.getElementById('view-reviews').classList.contains('active');
+    const homeActive = document.getElementById('view-home').classList.contains('active');
+    if (reviewsActive && currentLayout === 'deck') {
+      if (e.key === 'ArrowRight') stepDeck(false, 1);
+      if (e.key === 'ArrowLeft') stepDeck(false, -1);
+    } else if (homeActive) {
+      if (e.key === 'ArrowRight') stepDeck(true, 1);
+      if (e.key === 'ArrowLeft') stepDeck(true, -1);
+    }
+  });
+
+  // Gentle auto-advance on Home deck
+  function startDeckAuto() {
+    clearInterval(deckAutoTimer);
+    if (prefersReducedMotion()) return;
+    deckAutoTimer = setInterval(() => {
+      if (deckAutoPaused) return;
+      if (document.getElementById('modalBackdrop').classList.contains('open')) return;
+      if (document.getElementById('view-home').classList.contains('active')) {
+        homeDeckIndex = (homeDeckIndex + 1) % verifiedTestimonials.length;
+        renderHomeDeck();
+      }
+    }, 6500);
+  }
+
+  /* ================= INTERACTIVE STAR PICKER ================= */
+  const starLabels = { 1: 'Needs Improvement', 2: 'Fair', 3: 'Good', 4: 'Very Good', 5: 'Excellent' };
+  let selectedRating = 5;
+
+  function initStarPicker() {
+    const picker = document.getElementById('starPicker');
+    const input = document.getElementById('ratingInput');
+    const label = document.getElementById('starLabel');
+    if (!picker) return;
+    const buttons = picker.querySelectorAll('.star-btn');
+
+    const paint = (val) => {
+      buttons.forEach(b => b.classList.toggle('active', Number(b.dataset.value) <= val));
+      label.textContent = starLabels[val] || '';
+    };
+
+    buttons.forEach(btn => {
+      btn.addEventListener('pointerenter', () => paint(Number(btn.dataset.value)));
+      btn.addEventListener('click', (e) => {
+        selectedRating = Number(btn.dataset.value);
+        input.value = String(selectedRating);
+        paint(selectedRating);
+        Haptics.star(selectedRating, btn, e);
+      });
+    });
+    picker.addEventListener('pointerleave', () => paint(selectedRating));
+  }
 
   /* ================= RENDERERS ================= */
   function renderCourses() {
     document.getElementById('kuchipudiCoursesGrid').innerHTML = kuchipudiCourses.map(c => `
       <div class="card">
-        <div class="card-art" style="background:${c.grad}"><span>${c.level}</span></div>
+        <div class="card-art" style="background:${c.grad}"><span>${escapeHtml(c.level)}</span></div>
         <div class="card-body">
-          <h3>${c.name}</h3>
-          <p style="font-size:0.9rem;color:var(--muted);">${c.objectives}</p>
+          <h3>${escapeHtml(c.name)}</h3>
+          <p style="font-size:0.9rem;color:var(--muted);">${escapeHtml(c.objectives)}</p>
           <ul class="meta-list">
-            <li><strong>Age Group:</strong> ${c.age}</li>
-            <li><strong>Format:</strong> ${c.format}</li>
+            <li><strong>Age Group:</strong> ${escapeHtml(c.age)}</li>
+            <li><strong>Format:</strong> ${escapeHtml(c.format)}</li>
           </ul>
-          <button class="btn btn-maroon btn-sm" onclick="openEnquiry('Kuchipudi')">Enquire Now</button>
+          <button class="btn btn-maroon btn-sm tactile" onclick="openEnquiry('Kuchipudi')">Enquire Now</button>
         </div>
       </div>
     `).join('');
 
     document.getElementById('yogaProgramsGrid').innerHTML = yogaPrograms.map(p => `
       <div class="card yoga-card">
-        <div class="card-art" style="background:linear-gradient(135deg,#3D4E3F,#5E7360)"><span>${p.tag}</span></div>
+        <div class="card-art" style="background:linear-gradient(135deg,#3D4E3F,#5E7360)"><span>${escapeHtml(p.tag)}</span></div>
         <div class="card-body">
-          <h3>${p.name}</h3>
-          <p style="font-size:0.9rem;color:var(--muted);">${p.desc}</p>
+          <h3>${escapeHtml(p.name)}</h3>
+          <p style="font-size:0.9rem;color:var(--muted);">${escapeHtml(p.desc)}</p>
           <ul class="meta-list">
-            <li><strong>Benefits:</strong> ${p.benefits}</li>
-            <li><strong>Participants:</strong> ${p.who}</li>
-            <li><strong>Duration:</strong> ${p.duration} &bull; Online Live</li>
+            <li><strong>Benefits:</strong> ${escapeHtml(p.benefits)}</li>
+            <li><strong>Participants:</strong> ${escapeHtml(p.who)}</li>
+            <li><strong>Duration:</strong> ${escapeHtml(p.duration)} &bull; Online Live</li>
           </ul>
-          <button class="btn btn-sage btn-sm" onclick="openEnquiry('Yoga')">Enquire Now</button>
+          <button class="btn btn-sage btn-sm tactile" onclick="openEnquiry('Yoga')">Enquire Now</button>
         </div>
       </div>
     `).join('');
   }
 
-  function renderReviews(filter = 'all') {
-    const approved = state.reviews.filter(r => r.approved && (filter === 'all' || r.course === filter));
+  function renderReviews() {
+    const approved = state.reviews.filter(r => r.approved);
     const el = document.getElementById('reviewsContainer');
     if (!approved.length) {
-      el.innerHTML = `<div class="empty-state">
-        <h3 style="color:var(--maroon);font-size:1.6rem;margin-bottom:8px;">No Verified Public Reviews Yet</h3>
-        <p>TEJAS displays only genuine student testimonials approved by the administrator. If you are a student, please share your honest experience below.</p>
+      el.innerHTML = `<div class="empty-state" style="text-align:center;padding:34px 20px;background:var(--ivory);border:1px dashed var(--border);border-radius:16px;color:var(--muted);">
+        <h4 style="color:var(--maroon);font-size:1.4rem;margin-bottom:6px;">No Community Star Reviews Published Yet</h4>
+        <p style="font-size:0.9rem;">Be the first student to submit a star-rated review below. Submissions appear here after administrator approval.</p>
       </div>`;
       return;
     }
     const avg = (approved.reduce((s, r) => s + Number(r.rating), 0) / approved.length).toFixed(1);
     el.innerHTML = `
       <p style="text-align:center;margin-bottom:24px;font-weight:600;color:var(--maroon);">
-        Average Rating: ${avg} / 5 &bull; ${approved.length} Verified Review${approved.length > 1 ? 's' : ''}
+        Average Rating: ${avg} / 5 &bull; ${approved.length} Approved Review${approved.length > 1 ? 's' : ''}
       </p>
       <div class="grid-3">
         ${approved.map(r => `
           <div class="review-card">
-            <div class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
-            <p style="font-style:italic;margin-bottom:14px;">"${r.text}"</p>
-            <strong>${r.name}</strong><br/>
-            <span style="font-size:0.82rem;color:var(--muted);">${r.country} &bull; ${r.course}</span>
+            <div class="stars">${'★'.repeat(Number(r.rating))}${'☆'.repeat(5 - Number(r.rating))}</div>
+            <p style="font-style:italic;margin-bottom:14px;">"${escapeHtml(r.text)}"</p>
+            <strong>${escapeHtml(r.name)}</strong><br/>
+            <span style="font-size:0.82rem;color:var(--muted);">${escapeHtml(r.country)} &bull; ${escapeHtml(r.course)}</span>
           </div>
         `).join('')}
       </div>
     `;
   }
 
-  function filterReviews(cat, btn) {
-    document.querySelectorAll('#view-reviews .filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    renderReviews(cat);
-  }
-
   function renderGallery(cat = 'All') {
     const items = cat === 'All' ? state.gallery : state.gallery.filter(i => i.cat === cat);
     document.getElementById('mainGalleryGrid').innerHTML = items.map(i => `
       <div class="gallery-item" style="background:${i.bg || 'var(--maroon-deep)'}" onclick='openLightbox(${JSON.stringify(i).replace(/'/g, "&#39;")})'>
-        ${i.src ? `<img src="${i.src}" alt="${i.title}">` : ''}
-        <div class="gallery-caption"><strong>${i.title}</strong><br/><span style="opacity:0.8;">${i.cat}</span></div>
-      </div>
-    `).join('');
-  }
-
-  function renderCerts() {
-    document.getElementById('certGalleryGrid').innerHTML = state.certs.map(c => `
-      <div class="gallery-item" style="background:linear-gradient(135deg,#3D4E3F,#9B7523)" onclick='openLightbox(${JSON.stringify({title:c.title,cat:c.type,src:c.src}).replace(/'/g,"&#39;")})'>
-        ${c.src ? `<img src="${c.src}" alt="${c.title}">` : ''}
-        <div class="gallery-caption"><strong>${c.title}</strong><br/><span>${c.type}</span></div>
+        ${i.src ? `<img src="${i.src}" alt="${escapeHtml(i.title)}">` : ''}
+        <div class="gallery-caption"><strong>${escapeHtml(i.title)}</strong><br/><span style="opacity:0.8;">${escapeHtml(i.cat)}</span></div>
       </div>
     `).join('');
   }
@@ -1529,7 +2908,7 @@
     }).join('');
   }
 
-  /* ================= UPLOADS ================= */
+  /* ================= GALLERY PREVIEW UPLOAD ================= */
   function handleGalleryUpload(e) {
     const file = e.target.files[0];
     if (!file) return;
@@ -1542,28 +2921,23 @@
     };
     reader.readAsDataURL(file);
   }
-  function handleCertUpload(e, type) {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      state.certs.unshift({ title: file.name, type, src: file.type.startsWith('image/') ? reader.result : '' });
-      saveStore('tejas_certs', state.certs);
-      renderCerts();
-      showToast(`${type} added to gallery preview.`);
-    };
-    reader.readAsDataURL(file);
-  }
 
   /* ================= FORMS ================= */
   document.getElementById('reviewForm').onsubmit = e => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.target).entries());
     data.id = Date.now();
+    data.rating = Number(data.rating) || 5;
     data.approved = false;
     state.reviews.push(data);
     saveStore('tejas_reviews', state.reviews);
     e.target.reset();
+    selectedRating = 5;
+    document.getElementById('ratingInput').value = '5';
+    document.querySelectorAll('#starPicker .star-btn').forEach(b => b.classList.add('active'));
+    document.getElementById('starLabel').textContent = 'Excellent';
+    Haptics.trigger('success', e.submitter, e);
+    spawnParticles(window.innerWidth / 2, window.innerHeight * 0.55, ['✦', '♥', '✧', '★'], 12);
     showToast('Thank you! Review submitted for administrator approval.');
   };
 
@@ -1574,6 +2948,7 @@
     state.enquiries.unshift(data);
     saveStore('tejas_enquiries', state.enquiries);
     e.target.reset();
+    Haptics.trigger('success', e.submitter, e);
     showToast('Registration enquiry saved! We will contact you shortly.');
   };
 
@@ -1583,6 +2958,7 @@
     state.collabs.unshift(data);
     saveStore('tejas_collabs', state.collabs);
     e.target.reset();
+    Haptics.trigger('success', e.submitter, e);
     showToast('Collaboration invitation received! Tejaswini will respond soon.');
   };
 
@@ -1605,16 +2981,16 @@
 
   function openLightbox(item) {
     openModal(`
-      <h3 style="color:var(--maroon);font-size:1.7rem;margin-bottom:6px;">${item.title}</h3>
-      <p style="color:var(--muted);margin-bottom:16px;">${item.cat}</p>
+      <h3 style="color:var(--maroon);font-size:1.7rem;margin-bottom:6px;">${escapeHtml(item.title)}</h3>
+      <p style="color:var(--muted);margin-bottom:16px;">${escapeHtml(item.cat)}</p>
       ${item.src ? `<img src="${item.src}" style="border-radius:12px;width:100%;max-height:65vh;object-fit:contain;" />` :
-        `<div style="height:260px;border-radius:12px;background:linear-gradient(135deg,#3D0E16,#9B7523);display:grid;place-items:center;color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.8rem;">${item.title}</div>`}
+        `<div style="height:260px;border-radius:12px;background:linear-gradient(135deg,#3D0E16,#9B7523);display:grid;place-items:center;color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.8rem;">${escapeHtml(item.title)}</div>`}
     `);
   }
 
   function openPolicy(title) {
     openModal(`
-      <h3 style="color:var(--maroon);font-size:1.9rem;margin-bottom:12px;">${title}</h3>
+      <h3 style="color:var(--maroon);font-size:1.9rem;margin-bottom:12px;">${escapeHtml(title)}</h3>
       <p style="color:var(--muted);font-size:0.94rem;">This placeholder policy section is ready for your official TEJAS Academy legal terms. Include details regarding international data privacy, class rescheduling windows, refund eligibility, and student conduct prior to public launch.</p>
     `);
   }
@@ -1632,16 +3008,16 @@
       </div>
       <h4 style="color:var(--maroon);margin-top:16px;">Pending Reviews</h4>
       ${pending.length ? `<table class="admin-table"><tr><th>Student</th><th>Course</th><th>Rating</th><th>Action</th></tr>
-        ${pending.map(r => `<tr><td>${r.name}</td><td>${r.course}</td><td>${r.rating}★</td>
-        <td><button class="btn btn-sage btn-sm" onclick="approveReview(${r.id})">Approve</button></td></tr>`).join('')}</table>`
+        ${pending.map(r => `<tr><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.course)}</td><td>${Number(r.rating)}★</td>
+        <td><button class="btn btn-sage btn-sm tactile" onclick="approveReview(${r.id})">Approve</button></td></tr>`).join('')}</table>`
         : `<p style="font-size:0.86rem;color:var(--muted);margin:8px 0;">No pending reviews.</p>`}
       <h4 style="color:var(--maroon);margin-top:20px;">Update Business Contact Details</h4>
       <form onsubmit="saveContact(event)" class="form-grid" style="margin-top:10px;">
-        <input name="phone" value="${state.contact.phone}" placeholder="Business Phone" />
-        <input name="email" value="${state.contact.email}" placeholder="Business Email" />
-        <input name="insta" value="${state.contact.insta}" placeholder="Instagram" />
-        <input name="yt" value="${state.contact.yt}" placeholder="YouTube" />
-        <button class="btn btn-maroon btn-sm" type="submit">Save Contact Info</button>
+        <input name="phone" value="${escapeHtml(state.contact.phone)}" placeholder="Business Phone" />
+        <input name="email" value="${escapeHtml(state.contact.email)}" placeholder="Business Email" />
+        <input name="insta" value="${escapeHtml(state.contact.insta)}" placeholder="Instagram" />
+        <input name="yt" value="${escapeHtml(state.contact.yt)}" placeholder="YouTube" />
+        <button class="btn btn-maroon btn-sm tactile" type="submit">Save Contact Info</button>
       </form>
     `);
   }
@@ -1651,7 +3027,9 @@
     if (r) r.approved = true;
     saveStore('tejas_reviews', state.reviews);
     renderReviews();
+    updateReviewStats();
     openAdminModal();
+    Haptics.trigger('success');
     showToast('Review approved and published.');
   }
 
@@ -1660,15 +3038,20 @@
     state.contact = Object.fromEntries(new FormData(e.target).entries());
     saveStore('tejas_contact', state.contact);
     renderContact();
+    Haptics.trigger('success', e.submitter, e);
     showToast('Contact details updated.');
   }
 
   /* ================= FAQ & GALLERY FILTERS ================= */
   document.querySelectorAll('.faq-q').forEach(btn => {
-    btn.onclick = () => btn.parentElement.classList.toggle('open');
+    btn.onclick = () => {
+      Haptics.trigger('tap', btn);
+      btn.parentElement.classList.toggle('open');
+    };
   });
   document.querySelectorAll('#galleryFilters .filter-btn').forEach(btn => {
     btn.onclick = () => {
+      Haptics.trigger('selection', btn);
       document.querySelectorAll('#galleryFilters .filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       renderGallery(btn.dataset.cat);
@@ -1683,12 +3066,17 @@
   }
 
   /* ================= INIT ================= */
+  syncHapticToggles();
   renderCourses();
+  buildFilterBar();
+  updateReviewStats();
+  renderAllTestimonialViews();
   renderReviews();
   renderGallery();
-  renderCerts();
   renderContact();
   renderTimezones();
+  initStarPicker();
+  startDeckAuto();
 </script>
 </body>
 </html>
