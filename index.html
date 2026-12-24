@@ -851,7 +851,7 @@
       </ul>
 
       <div class="nav-right">
-        <a href="#contact" class="phone-pill" data-nav="contact">+91 9390247783</a>
+        <a href="tel:+919390247783" class="phone-pill">+91 93902 47783</a>
         <button class="profile-avatar" data-nav="about" title="About Tejaswini Gadda" aria-label="About Tejaswini Gadda">TG</button>
         <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
           <span></span><span></span><span></span>
@@ -1254,21 +1254,21 @@
             <div class="form-card">
               <h3 style="color:var(--maroon);font-size:1.8rem;margin-bottom:18px;">Official Contact Details</h3>
               <ul class="meta-list" style="font-size:0.96rem;gap:14px;">
-                <li><strong>Business Phone:</strong> <span id="displayPhone">[Add your business phone number]</span></li>
-                <li><strong>Business Email:</strong> <span id="displayEmail">[Add your business email]</span></li>
+                <li><strong>Business Phone:</strong> <a id="displayPhone" href="tel:+919390247783">+91 93902 47783</a></li>
+                <li><strong>Business Email:</strong> <a id="displayEmail" href="mailto:">[Add your business email]</a></li>
                 <li><strong>Instagram:</strong> <span id="displayInsta">[Add your Instagram handle]</span></li>
                 <li><strong>YouTube:</strong> <span id="displayYT">[Add your YouTube channel]</span></li>
               </ul>
-              <button class="btn btn-maroon btn-sm" style="margin-top:14px;" onclick="showToast('Update your real WhatsApp number in the Admin Dashboard.')">Open WhatsApp Chat</button>
+              <a class="btn btn-maroon btn-sm" style="margin-top:14px;" href="https://wa.me/919390247783" target="_blank" rel="noopener">Chat on WhatsApp</a>
             </div>
             <div class="form-card">
-              <h3 style="color:var(--maroon);font-size:1.8rem;margin-bottom:16px;">Send a Message</h3>
-              <form id="contactForm" class="form-grid">
-                <div class="form-group full"><label>Name *</label><input name="name" required></div>
-                <div class="form-group full"><label>Email *</label><input type="email" name="email" required></div>
-                <div class="form-group full"><label>Message *</label><textarea name="message" required></textarea></div>
-                <div class="form-group full"><button type="submit" class="btn btn-gold">Send Enquiry</button></div>
-              </form>
+              <h3 style="color:var(--maroon);font-size:1.8rem;margin-bottom:16px;">Contact Directly</h3>
+              <p style="color:var(--muted);margin-bottom:20px;">For classes, trial sessions, workshops, or collaborations, contact Tejaswini directly by WhatsApp, phone, or email.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:12px;">
+                <a class="btn btn-gold" href="https://wa.me/919390247783" target="_blank" rel="noopener">WhatsApp</a>
+                <a class="btn btn-outline" href="tel:+919390247783">Call Now</a>
+                <a class="btn btn-outline" id="contactEmailButton" href="mailto:">Send Email</a>
+              </div>
             </div>
           </div>
         </div>
@@ -1320,7 +1320,7 @@
   </footer>
 
   <!-- FLOATING WHATSAPP -->
-  <button class="whatsapp-float" title="WhatsApp Contact" onclick="showToast('Configure your actual WhatsApp number in the Admin Dashboard to enable direct chat.')" aria-label="WhatsApp">✆</button>
+  <a class="whatsapp-float" title="WhatsApp Contact" href="https://wa.me/919390247783" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">✆</a>
 
   <!-- GENERAL MODAL -->
   <div class="modal-backdrop" id="modalBackdrop">
@@ -1384,6 +1384,9 @@
       yt: '[Add your YouTube channel]'
     })
   };
+
+  // Use the confirmed business phone/WhatsApp number.
+  state.contact.phone = '+91 93902 47783';
 
   /* ================= NAVIGATION ================= */
   function navigate(view) {
@@ -1498,8 +1501,12 @@
   }
 
   function renderContact() {
+    const phone = '+919390247783';
     document.getElementById('displayPhone').textContent = state.contact.phone;
+    document.getElementById('displayPhone').href = 'tel:' + phone;
     document.getElementById('displayEmail').textContent = state.contact.email;
+    document.getElementById('displayEmail').href = state.contact.email.includes('@') ? 'mailto:' + state.contact.email : '#';
+    document.getElementById('contactEmailButton').href = state.contact.email.includes('@') ? 'mailto:' + state.contact.email : '#';
     document.getElementById('displayInsta').textContent = state.contact.insta;
     document.getElementById('displayYT').textContent = state.contact.yt;
   }
@@ -1577,12 +1584,6 @@
     saveStore('tejas_collabs', state.collabs);
     e.target.reset();
     showToast('Collaboration invitation received! Tejaswini will respond soon.');
-  };
-
-  document.getElementById('contactForm').onsubmit = e => {
-    e.preventDefault();
-    e.target.reset();
-    showToast('Message sent! Connect Supabase/Email backend to receive live emails.');
   };
 
   function openEnquiry(course) {
